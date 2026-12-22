@@ -6,159 +6,456 @@
   <title>Seth Sanwariya Crane Service — Bhilwara</title>
   <style>
     :root {
-      --bg: #0b0d10;
-      --card: #151921;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #f59e0b;
-      --accent-text: #111827;
-      --wa: #16a34a;
-      --border: #262c38;
+      --navy: #0b1938;
+      --dark: #16181d;
+      --charcoal: #2e2926;
+      --muted: #5a6270;
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --amber: #d97706;
+      --call: #16a34a;
+      --wa: #25d366;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--white);
+      color: var(--dark);
     }
+
+    /* Top Strip */
+    .topbar {
+      background: #0b0d10;
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: #fff; text-decoration: none; }
+
+    /* Header & Nav */
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(11, 13, 16, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      z-index: 40;
+      background: var(--white);
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+    }
     .brand img {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #e5e7eb;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav button {
+      background: none;
+      border: none;
+      font: inherit;
+      font-weight: 700;
+      color: var(--dark);
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+    nav button.active, nav button:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+    .book-btn {
+      background: #111827;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Sections / Pages */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    .hero {
+      background: #4b4f56;
+      color: #fff;
+      padding: 52px 16px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .hero h1 { margin: 10px 0 18px; font-size: clamp(24px, 4.5vw, 38px); line-height: 1.2; }
+    .hero .cta {
+      display: inline-block;
+      background: #0b0d10;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+    .hero-info p { margin: 8px 0; font-size: 16px; }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 40px 16px; }
+    .section-title { text-align: center; font-size: 30px; margin: 0 0 24px; color: var(--navy); }
+
+    /* About & Dark Lifting Banner */
+    .about-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px;
+      line-height: 1.65;
+    }
+    .dark-banner {
+      background: var(--charcoal);
+      color: #fff;
+      padding: 44px 16px;
+    }
+    .dark-banner .line { width: 54px; height: 4px; background: var(--amber); margin: 14px 0; }
+    .dark-banner .btn-dark {
+      display: inline-block;
+      margin-top: 16px;
+      background: #0b0d10;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid #52525b;
+      font-weight: 700;
+    }
+
+    /* Stats */
+    .stats-band { background: #04091c; padding: 36px 16px; }
+    .stats-grid {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 26px 16px;
+      text-align: center;
+    }
+    .stat-card strong { display: block; font-size: 40px; color: #0b0d10; }
+    .stat-card span { color: var(--muted); font-size: 16px; }
+
+    /* Services (Circular Cards) */
+    .svc-band { background: #6b6e75; padding: 40px 16px; }
+    .svc-band .section-title { color: #fff; }
+    .svc-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .svc-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .svc-card img {
+      width: 190px;
+      height: 190px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--accent);
+      border: 4px solid #e5e7eb;
     }
-    .brand h1 { margin: 0; font-size: 17px; line-height: 1.2; }
-    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-    .top-call {
-      background: var(--accent);
-      color: var(--accent-text);
+    .svc-card h3 { margin: 16px 0 12px; color: var(--navy); font-size: 20px; }
+    .svc-btn {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
       text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 6px;
       font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 10px;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.25;
-      white-space: nowrap;
+      font-size: 14px;
     }
-    main { max-width: 1060px; margin: 0 auto; padding: 20px 16px; }
-    section { margin-bottom: 24px; }
-    h2 { margin: 0 0 6px; font-size: 22px; }
-    .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
-    .gallery {
+
+    /* Gallery */
+    .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
     }
-    .gallery img {
+    .gallery-grid img {
       width: 100%;
-      height: 165px;
+      height: 185px;
       object-fit: cover;
       border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: #e5e7eb;
       cursor: pointer;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    .card h3 { margin: 0 0 4px; font-size: 16px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .sticky-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 20;
-      background: rgba(11, 13, 16, 0.96);
-      border-top: 1px solid var(--border);
-      padding: 10px 12px;
+
+    /* Testimonials */
+    .testi-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .testi-card {
+      background: #222428;
+      color: #fff;
+      padding: 26px 20px;
+      border-radius: 10px;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .testi-card .author { margin-top: 14px; font-weight: 700; color: #fbbf24; }
+
+    /* Footer */
+    footer {
+      background: #f3f4f6;
+      border-top: 1px solid #e5e7eb;
+      padding: 36px 16px 96px;
+      text-align: center;
+    }
+    .footer-links { list-style: none; padding: 0; margin: 12px 0 24px; }
+    .footer-links li { margin: 8px 0; }
+    .footer-links button {
+      background: none; border: none; font: inherit; color: var(--dark); cursor: pointer;
+    }
+    .copyright {
+      background: #fff;
+      border-top: 1px solid #e5e7eb;
+      padding: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Floating Call & WhatsApp */
+    .float-actions {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
-    .sticky-bar a {
-      text-align: center;
+    .float-actions a {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
       text-decoration: none;
-      font-weight: 700;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 15px;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     }
-    .btn-call { background: var(--accent); color: var(--accent-text); }
-    .btn-wa { background: var(--wa); color: #fff; }
+    .float-call { background: var(--call); }
+    .float-wa { background: var(--wa); }
+
+    /* Lightbox */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+      display: none; align-items: center; justify-content: center; z-index: 70; padding: 16px;
     }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 10px; }
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <div>Transport Nagar, W-34, Bhilwara</div>
+    <div><a href="tel:9983028535">+91-9983028535</a> &bull; <a href="mailto:sethsanwariyacraneservice@gmail.com">Email</a></div>
+  </div>
+
   <header>
-    <div class="brand">
-      <img src="./1795875074069.png" alt="Logo" onerror="this.style.display='none'" />
-      <div>
-        <h1>Seth Sanwariya Crane Service</h1>
-        <p>Bhilwara &bull; 24&times;7</p>
-      </div>
+    <div class="nav-inner">
+      <a class="brand" href="#home" onclick="showPage('home')">
+        <img src="./1795875074069.png" alt="Logo" onerror="this.style.display='none'" />
+        <span>SETH SANWARIYA<br><small style="font-weight:600;color:#5a6270;">CRANE SERVICE</small></span>
+      </a>
+      <nav id="topNav">
+        <button data-page="home" class="active" onclick="showPage('home')">Home</button>
+        <button data-page="about" onclick="showPage('about')">About Us</button>
+        <button data-page="services" onclick="showPage('services')">Services</button>
+        <button data-page="gallery" onclick="showPage('gallery')">Gallery</button>
+        <button data-page="contact" onclick="showPage('contact')">Contact Us</button>
+      </nav>
+      <a class="book-btn" href="https://wa.me/919983028535">Book Now</a>
     </div>
-    <a class="top-call" href="tel:9983028535">Call<br>9983028535</a>
   </header>
 
-  <main>
-    <section>
-      <h2>Fleet &amp; Live Work Gallery</h2>
-      <p class="sub">Tap any photo to view full screen.</p>
-      <div class="gallery" id="gallery"></div>
-    </section>
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page-section active">
+    <div class="hero">
+      <div class="hero-inner">
+        <div style="letter-spacing:1.5px;font-size:13px;opacity:.9;">SETH SANWARIYA CRANE SERVICE</div>
+        <h1>"GET A LIFT, CALL OUR CRANE SERVICE SWIFT"</h1>
+        <a class="cta" href="https://wa.me/919983028535">Get a Free Estimate</a>
+        <div class="hero-info">
+          <p>Transport Nagar, Container Depot Gate (W-34), Bhilwara, Rajasthan</p>
+          <p><a href="tel:9983028535" style="color:#fff;text-decoration:none;">+91-9983028535</a></p>
+        </div>
+      </div>
+    </div>
 
-    <section>
-      <h2>Direct Contact &amp; Address</h2>
-      <div class="card">
-        <h3>Ramswaroop Prajapat</h3>
-        <p>9983028535 &bull; 8949353285</p>
+    <div class="wrap">
+      <div class="about-card">
+        <div style="font-size:12px;font-weight:800;color:var(--navy);letter-spacing:1px;">SETH SANWARIYA CRANE SERVICE</div>
+        <h2 style="margin:6px 0 12px;color:var(--navy);">About Us</h2>
+        <p style="margin:0;">
+          Seth Sanwariya Crane Service provides 24&times;7 crane, hydra, recovery, and heavy lifting support for
+          industries, highways, container depots, factories, warehouses, and construction sites in and around Bhilwara.
+        </p>
+        <div style="margin-top:18px;font-weight:700;">24/7 Crane Service: <a href="tel:9983028535" style="color:var(--navy);">+91-9983028535</a></div>
       </div>
-      <div class="card">
-        <h3>Kailash Prajapat</h3>
-        <p>9799914030</p>
-      </div>
-      <div class="card">
-        <h3>Address</h3>
-        <p>Transport Nagar, Container Depot Gate (W-34), Bhilwara, Rajasthan</p>
-      </div>
-    </section>
-  </main>
+    </div>
 
-  <div class="sticky-bar">
-    <a class="btn-call" href="tel:9983028535">Call Now</a>
-    <a class="btn-wa" href="https://wa.me/919983028535">WhatsApp</a>
+    <div class="stats-band">
+      <div class="stats-grid">
+        <div class="stat-card"><strong>700</strong><span>Commercial Projects</span></div>
+        <div class="stat-card"><strong>580</strong><span>Residential Projects</span></div>
+        <div class="stat-card"><strong>105+</strong><span>Hard Working Operators</span></div>
+        <div class="stat-card"><strong>1000+</strong><span>Happy Customers</span></div>
+      </div>
+    </div>
+
+    <div class="svc-band">
+      <h2 class="section-title">SERVICES</h2>
+      <div class="svc-grid" id="homeServicesGrid"></div>
+    </div>
+
+    <div class="wrap">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid" id="homeGallery"></div>
+    </div>
+
+    <div class="dark-banner">
+      <div class="wrap" style="padding:0;">
+        <h2 style="margin:0;font-size:32px;max-width:520px;">Over 12 Years In The Lifting Businesses</h2>
+        <div class="line"></div>
+        <p style="max-width:640px;line-height:1.7;color:#e5e7eb;">
+          Seth Sanwariya Crane Service is committed to providing safe, timely lifting equipment and operator support
+          for manufacturing units, transport hubs, depots, and emergency road recovery.
+        </p>
+        <button class="btn-dark" onclick="showPage('about')">View More</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <h2 class="section-title">Testimonials</h2>
+      <div class="testi-grid">
+        <div class="testi-card">
+          "Fast arrival at W-34 depot and very careful machinery handling during night shift."
+          <div class="author">Deepak Kumar</div>
+        </div>
+        <div class="testi-card">
+          "Reliable hydra and mobile crane support whenever our Bhilwara plant needs urgent lifting."
+          <div class="author">Kishan Singh</div>
+        </div>
+        <div class="testi-card">
+          "Transparent coordination, experienced drivers, and 24x7 availability."
+          <div class="author">Karan Jain</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section id="page-about" class="page-section">
+    <div class="wrap">
+      <h2 class="section-title">About Us</h2>
+      <div class="about-card">
+        <p>
+          <strong>Seth Sanwariya Crane Service</strong> operates out of Transport Nagar, Container Depot Gate (W-34),
+          Bhilwara, Rajasthan. We specialize in Towing Cranes, Recovery Cranes, Mobile Cranes, Hydra Cranes, and
+          earthmoving/lifting support.
+        </p>
+        <p style="margin-bottom:0;">
+          Direct Contacts: <strong>Ramswaroop Prajapat</strong> (9983028535, 8949353285) &amp;
+          <strong>Kailash Prajapat</strong> (9799914030).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PAGE -->
+  <section id="page-services" class="page-section">
+    <div class="svc-band">
+      <h2 class="section-title">OUR SERVICES</h2>
+      <div class="svc-grid" id="fullServicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY PAGE -->
+  <section id="page-gallery" class="page-section">
+    <div class="wrap">
+      <h2 class="section-title">Fleet &amp; Work Gallery</h2>
+      <div class="gallery-grid" id="fullGallery"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE -->
+  <section id="page-contact" class="page-section">
+    <div class="wrap">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="about-card">
+        <p><strong>Ramswaroop Prajapat:</strong> <a href="tel:9983028535">9983028535</a> &bull; <a href="tel:8949353285">8949353285</a></p>
+        <p><strong>Kailash Prajapat:</strong> <a href="tel:9799914030">9799914030</a></p>
+        <p style="margin-bottom:0;"><strong>Address:</strong> Transport Nagar, Container Depot Gate (W-34), Bhilwara, Rajasthan</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="font-weight:800;color:var(--navy);font-size:18px;">OUR LOCATION</div>
+    <p style="color:var(--muted);">Transport Nagar, W-34, Bhilwara, Rajasthan<br><a href="tel:9983028535" style="color:inherit;text-decoration:none;">+91-9983028535</a></p>
+
+    <div style="font-weight:800;color:var(--navy);font-size:18px;margin-top:20px;">LINKS</div>
+    <ul class="footer-links">
+      <li><button onclick="showPage('home')">Home</button></li>
+      <li><button onclick="showPage('about')">About Us</button></li>
+      <li><button onclick="showPage('services')">Services</button></li>
+      <li><button onclick="showPage('gallery')">Gallery</button></li>
+      <li><button onclick="showPage('contact')">Contact Us</button></li>
+    </ul>
+
+    <div class="copyright">Copyright &copy; 2026 Seth Sanwariya Crane Service</div>
+  </footer>
+
+  <div class="float-actions">
+    <a class="float-call" href="tel:9983028535">CALL</a>
+    <a class="float-wa" href="https://wa.me/919983028535">WA</a>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
@@ -166,29 +463,59 @@
   </div>
 
   <script>
-    (function () {
-      const gallery = document.getElementById("gallery");
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightboxImg");
+    const pages = ["home", "about", "services", "gallery", "contact"];
+    function showPage(name) {
+      pages.forEach(p => {
+        document.getElementById("page-" + p).classList.toggle("active", p === name);
+      });
+      document.querySelectorAll("#topNav button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-      const candidates = [];
+    const serviceItems = [
+      { title: "TOWING CRANE", img: "IMG-20261128-WA0037.jpg" },
+      { title: "RECOVERY CRANE", img: "IMG-20261128-WA0041.jpg" },
+      { title: "MOBILE CRANE", img: "IMG-20261128-WA0045.jpg" },
+      { title: "HYDRA CRANE", img: "IMG-20261128-WA0050.jpg" },
+      { title: "JCB & LIFTING", img: "IMG-20261128-WA0060.jpg" }
+    ];
+
+    function renderServices(targetId) {
+      const box = document.getElementById(targetId);
+      serviceItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "svc-card";
+        card.innerHTML = `
+          <img src="./${item.img}" alt="${item.title}" onerror="this.src='./1795875074069.png'" />
+          <h3>${item.title}</h3>
+          <a class="svc-btn" href="https://wa.me/919983028535?text=${encodeURIComponent('Booking inquiry: ' + item.title)}">LEARN MORE</a>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function renderGallery(targetId) {
+      const box = document.getElementById(targetId);
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
       for (let i = 37; i <= 145; i++) {
-        candidates.push(`IMG-20261128-WA${String(i).padStart(4, "0")}.jpg`);
-      }
-
-      candidates.forEach((name) => {
+        const name = `IMG-20261128-WA${String(i).padStart(4, "0")}.jpg`;
         const img = document.createElement("img");
         img.src = `./${name}`;
         img.alt = "Seth Sanwariya Crane Service";
         img.loading = "lazy";
-        img.onclick = () => {
-          lightboxImg.src = img.src;
-          lightbox.classList.add("open");
-        };
+        img.onclick = () => { lbImg.src = img.src; lb.classList.add("open"); };
         img.onerror = () => img.remove();
-        gallery.appendChild(img);
-      });
-    })();
+        box.appendChild(img);
+      }
+    }
+
+    renderServices("homeServicesGrid");
+    renderServices("fullServicesGrid");
+    renderGallery("homeGallery");
+    renderGallery("fullGallery");
   </script>
 </body>
 </html>
